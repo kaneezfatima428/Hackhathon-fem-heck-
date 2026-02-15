@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saylani Campus Portal - Volunteers</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero-card {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #0057a8 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-pattern {
+            position: absolute;
+            top: 0;
+            right: 0;
+            opacity: 0.1;
+            font-size: 15rem;
+            transform: translate(20%, -20%);
+        }
+        .opportunity-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #eee;
+        }
+        .opportunity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-color: var(--primary-green);
+        }
+        /* Override potential input background issue if global global is too bright */
+        .form-control {
+            background-color: #fff !important; 
+            border: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <div class="container-fluid p-0">
+        <div class="d-flex">
+            <!-- Sidebar -->
+            <div class="sidebar p-4 d-flex flex-column text-white" style="width: 280px; min-height: 100vh; background-color: var(--primary-green);">
+                <div class="mb-5">
+                    <h3 class="fw-bold">Saylani <span class="fs-6 opacity-75 d-block fw-normal">Welfare</span></h3>
+                </div>
+                
+                <ul class="nav flex-column gap-2">
+                    <li class="nav-item">
+                        <a href="dash.html" class="nav-link d-flex align-items-center text-white opacity-75 rounded p-3">
+                            <i class="fas fa-th-large me-3"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="report.html" class="nav-link d-flex align-items-center text-white opacity-75 rounded p-3">
+                            <i class="fas fa-hand-holding-heart me-3"></i> Lost & Found
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="complaint.html" class="nav-link d-flex align-items-center text-white opacity-75 rounded p-3">
+                            <i class="fas fa-file-alt me-3"></i> Complaints
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="volunteer.html" class="nav-link active-nav-item d-flex align-items-center text-white rounded p-3">
+                            <i class="fas fa-users me-3"></i> Volunteers
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="notification.html" class="nav-link d-flex align-items-center text-white opacity-75 rounded p-3">
+                            <i class="fas fa-bell me-3"></i> Notifications
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="mt-auto">
+                     <a href="dash.html" class="nav-link d-flex align-items-center text-white opacity-75 rounded p-3">
+                        <i class="fas fa-sign-out-alt me-3"></i> Back
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="flex-grow-1 p-5">
+                
+                <!-- Hero Section -->
+                <div class="hero-card shadow-sm mb-5">
+                    <i class="fas fa-hands-helping hero-pattern"></i>
+                    <div class="position-relative z-1">
+                        <h2 class="fw-bold mb-3">Join the Volunteer Force!</h2>
+                        <p class="fs-5 opacity-90 mb-4" style="max-width: 600px;">Help us make a difference in the campus community. Earn social credits, build your network, and assist in events.</p>
+                        <div class="d-flex gap-3">
+                            <div class="d-flex align-items-center bg-white text-dark rounded-pill px-3 py-2">
+                                <i class="fas fa-user-friends text-success me-2"></i>
+                                <span class="fw-bold">120+ Active</span>
+                            </div>
+                            <div class="d-flex align-items-center bg-white text-dark rounded-pill px-3 py-2">
+                                <i class="fas fa-calendar-check text-primary me-2"></i>
+                                <span class="fw-bold">5 Upcoming Events</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <!-- Registration Form -->
+                    <div class="col-lg-8">
+                        <h4 class="fw-bold text-dark mb-4">Register as Volunteer</h4>
+                        <div class="bg-white p-5 rounded-4 shadow-sm mb-5">
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-bold small text-secondary">Full Name</label>
+                                        <input type="text" class="form-control" placeholder="Your Name">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label fw-bold small text-secondary">Student ID</label>
+                                        <input type="text" class="form-control" placeholder="XX-XXXXX">
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small text-secondary">Skills / Interests</label>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <input type="checkbox" class="btn-check" id="skill1" autocomplete="off">
+                                        <label class="btn btn-outline-success rounded-pill btn-sm" for="skill1">Event Management</label>
+
+                                        <input type="checkbox" class="btn-check" id="skill2" autocomplete="off">
+                                        <label class="btn btn-outline-success rounded-pill btn-sm" for="skill2">Technical Support</label>
+
+                                        <input type="checkbox" class="btn-check" id="skill3" autocomplete="off">
+                                        <label class="btn btn-outline-success rounded-pill btn-sm" for="skill3">Crowd Control</label>
+
+                                        <input type="checkbox" class="btn-check" id="skill4" autocomplete="off">
+                                        <label class="btn btn-outline-success rounded-pill btn-sm" for="skill4">Photography</label>
+                                        
+                                        <input type="checkbox" class="btn-check" id="skill5" autocomplete="off">
+                                        <label class="btn btn-outline-success rounded-pill btn-sm" for="skill5">First Aid</label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold small text-secondary">Availability</label>
+                                    <select class="form-select form-control">
+                                        <option>Weekends Only</option>
+                                        <option>Weekdays (After 2 PM)</option>
+                                        <option>Flexible</option>
+                                    </select>
+                                </div>
+
+                                <button class="btn btn-primary w-100 fw-bold py-3 rounded-3" style="background-color: var(--bs-primary);">Sign Up Now</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Opportunities -->
+                    <div class="col-lg-4">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <h4 class="fw-bold text-dark m-0">Opportunities</h4>
+                            <a href="#" class="text-decoration-none small fw-bold" style="color: var(--primary-green);">View All</a>
+                        </div>
+                        
+                        <!-- Opportunity 1 -->
+                        <div class="bg-white p-4 rounded-4 shadow-sm mb-3 opportunity-card cursor-pointer">
+                            <div class="badge bg-warning text-dark mb-2">Urgent</div>
+                            <h5 class="fw-bold text-dark">Annual Career Fair</h5>
+                            <p class="text-secondary small mb-3">Help manage registration desks and guide guests.</p>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="text-muted small"><i class="far fa-calendar me-1"></i> Oct 25</span>
+                                <button class="btn btn-sm btn-outline-primary rounded-pill px-3">Apply</button>
+                            </div>
+                        </div>
+
+                        <!-- Opportunity 2 -->
+                        <div class="bg-white p-4 rounded-4 shadow-sm mb-3 opportunity-card cursor-pointer">
+                             <div class="badge bg-success mb-2">Open</div>
+                            <h5 class="fw-bold text-dark">Campus Clean Drive</h5>
+                            <p class="text-secondary small mb-3">Join the eco-club in a campus-wide cleaning initiative.</p>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="text-muted small"><i class="far fa-calendar me-1"></i> Nov 02</span>
+                                <button class="btn btn-sm btn-outline-primary rounded-pill px-3">Apply</button>
+                            </div>
+                        </div>
+
+                         <!-- Opportunity 3 -->
+                         <div class="bg-white p-4 rounded-4 shadow-sm mb-3 opportunity-card cursor-pointer">
+                            <div class="badge bg-secondary mb-2">Tech</div>
+                           <h5 class="fw-bold text-dark">Hackathon Setup</h5>
+                           <p class="text-secondary small mb-3">Assist in setting up networking and power for the event.</p>
+                           <div class="d-flex align-items-center justify-content-between">
+                               <span class="text-muted small"><i class="far fa-calendar me-1"></i> Nov 15</span>
+                               <button class="btn btn-sm btn-outline-primary rounded-pill px-3">Apply</button>
+                           </div>
+                       </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>

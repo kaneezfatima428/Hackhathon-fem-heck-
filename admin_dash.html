@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saylani Campus Portal - Admin Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body class="bg-light">
+
+    <div class="container-fluid p-0">
+        <div class="d-flex">
+            <!-- Left Sidebar (Reused for navigation context) -->
+            <div class="sidebar p-4 d-flex flex-column text-white" style="width: 280px; min-height: 100vh; background-color: var(--primary-green);">
+                <div class="mb-5">
+                    <h3 class="fw-bold">Saylani <span class="fs-6 opacity-75 d-block fw-normal">Welfare</span></h3>
+                </div>
+                
+                <ul class="nav flex-column gap-2">
+                    <li class="nav-item">
+                        <a href="admin_dash.html" class="nav-link active-nav-item d-flex align-items-center text-white rounded p-3">
+                            <i class="fas fa-th-large me-3"></i> Admin Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link d-flex align-items-center text-white opacity-75 rounded p-3">
+                            <i class="fas fa-users me-3"></i> User Management
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link d-flex align-items-center text-white opacity-75 rounded p-3">
+                            <i class="fas fa-file-alt me-3"></i> Reports
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="mt-auto">
+                     <a href="index.html" class="nav-link d-flex align-items-center text-white opacity-75 rounded p-3">
+                        <i class="fas fa-sign-out-alt me-3"></i> Logout
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="flex-grow-1 p-4">
+                <div class="container-fluid">
+                    <div class="row h-100">
+                        <!-- Center Content -->
+                        <div class="col-lg-8">
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="bg-success text-white rounded p-2 me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <i class="fas fa-tasks"></i>
+                                </div>
+                                <h3 class="fw-bold m-0 text-dark">Admin Dashboard</h3>
+                            </div>
+
+                            <!-- Stats Row -->
+                            <div class="row g-3 mb-5">
+                                <!-- Total Users -->
+                                <div class="col-md-6">
+                                    <div class="card admin-stat-card p-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="stat-icon bg-light-green-custom me-3">
+                                                <i class="fas fa-user-friends"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-muted fw-bold small mb-0">Total Users</p>
+                                                <h2 class="fw-bold mb-0">540</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Open Complaints -->
+                                <div class="col-md-6">
+                                    <div class="card admin-stat-card p-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="stat-icon bg-light-red-custom me-3">
+                                                <i class="fas fa-medkit"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-muted fw-bold small mb-0">Open Complaints</p>
+                                                <h2 class="fw-bold mb-0">12</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Lost Items Pending -->
+                                <div class="col-md-6">
+                                    <div class="card admin-stat-card p-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="stat-icon bg-light-green-custom me-3">
+                                                <i class="fas fa-briefcase"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-muted fw-bold small mb-0">Lost Items Pending</p>
+                                                <h2 class="fw-bold mb-0">6</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Active Volunteers -->
+                                <div class="col-md-6">
+                                    <div class="card admin-stat-card p-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="stat-icon bg-light-green-custom me-3">
+                                                <i class="fas fa-users-cog"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-muted fw-bold small mb-0">Active Volunteers</p>
+                                                <h2 class="fw-bold mb-0">24</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Complaints Management Table -->
+                            <h5 class="fw-bold text-secondary mb-3">Complaints Management</h5>
+                            <div class="bg-white rounded-4 shadow-sm p-4">
+                                <div class="table-responsive">
+                                    <table class="table custom-table mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Item</th>
+                                                <th>Category</th>
+                                                <th>Location</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="fw-bold">506</td>
+                                                <td>Desc Micher</td>
+                                                <td>Complaints</td>
+                                                <td><span class="text-muted">El convent</span></td>
+                                                <td><span class="status-badge status-green">Resolved</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">502</td>
+                                                <td>Mcug Nphen</td>
+                                                <td>Dottion</td>
+                                                <td><span class="text-muted">Dl convent</span></td>
+                                                <td><span class="status-badge status-yellow">Pending</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">505</td>
+                                                <td>Waore Fandly</td>
+                                                <td>Ponkit</td>
+                                                <td><span class="text-muted">Secconrt</span></td>
+                                                <td><span class="status-badge status-blue">Review</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">508</td>
+                                                <td>Naw Leade</td>
+                                                <td>Lost & Found</td>
+                                                <td><span class="text-muted">Secage</span></td>
+                                                <td><span class="status-badge status-green">Active</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Right Panel: Notifications -->
+                        <div class="col-lg-4 mt-4 mt-lg-0">
+                            <div class="notification-panel d-flex flex-column">
+                                <div class="notification-header">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="bg-white text-dark rounded p-1">
+                                            <i class="fas fa-bell"></i>
+                                        </div>
+                                        <h5 class="m-0 fw-bold">Notifications</h5>
+                                    </div>
+                                    <i class="fas fa-cog text-secondary"></i>
+                                </div>
+                                <div class="flex-grow-1 bg-white">
+                                    <!-- Notification 1 -->
+                                    <div class="notif-item">
+                                        <div class="notif-icon" style="background-color: #d87c4a;">
+                                            <i class="fas fa-road"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="fw-bold text-dark">Complaint Marked as Resolved</span>
+                                                <span class="text-muted" style="font-size: 0.85rem;">44m</span>
+                                            </div>
+                                            <p class="text-secondary mb-0 fw-bold" style="font-size: 0.9rem;">21133339</p>
+                                        </div>
+                                    </div>
+                                    <!-- Notification 2 -->
+                                    <div class="notif-item">
+                                        <div class="notif-icon" style="background-color: #3f51b5;">
+                                            <i class="fas fa-laptop"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="fw-bold text-dark">Laptop Found: Matches...</span>
+                                                <span class="text-muted" style="font-size: 0.85rem;">42m</span>
+                                            </div>
+                                            <p class="text-secondary mb-0 fw-bold" style="font-size: 0.9rem;">53584 + 090839</p>
+                                        </div>
+                                    </div>
+                                    <!-- Notification 3 -->
+                                    <div class="notif-item">
+                                        <div class="notif-icon" style="background-color: #4caf50;">
+                                            <i class="fas fa-calendar-check"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="fw-bold text-dark">Reminder: Event Tomorrow</span>
+                                                <span class="text-muted" style="font-size: 0.85rem;">46m</span>
+                                            </div>
+                                            <p class="text-secondary mb-0 fw-bold" style="font-size: 0.9rem;">21158339</p>
+                                        </div>
+                                    </div>
+                                    <!-- Notification 4 -->
+                                    <div class="notif-item">
+                                        <div class="notif-icon" style="background-color: #2196f3;">
+                                            <i class="fas fa-paper-plane"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between mb-1">
+                                                <span class="fw-bold text-dark">Status Request!</span>
+                                                <span class="text-muted" style="font-size: 0.85rem;">30m</span>
+                                            </div>
+                                            <p class="text-secondary mb-0 fw-bold" style="font-size: 0.9rem;">223196</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>

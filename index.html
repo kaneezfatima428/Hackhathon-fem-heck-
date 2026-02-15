@@ -3,12 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Saylani Campus Portal - Login</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    
+<body class="login-page">
 
+    <div class="login-container row mx-auto">
+        
+        <!-- Left Panel: Branding & Wave -->
+        <div class="col-md-6 left-panel d-none d-md-flex flex-column justify-content-center">
+            <div class="position-relative" style="z-index: 2;">
+                <!-- Logo -->
+                <img src="image/saylani pic.png" alt="Saylani Logo" class="logo-img">
+                
+                <!-- Headings -->
+                <h1>Campus Portal</h1>
+                <p class="mb-0">Manage reports, complaints <br> & events in one place.</p>
+            </div>
+            
+            <!-- We are using the pseudo-element ::after in CSS for the wave now, or the specific .wave-bg div if preferred. 
+                 Let's stick to the cleaner CSS pseudo-element approach in style.css, so we don't need extra divs here specifically 
+                 unless we want multiple layers. The CSS 'left-panel::after' handles it. -->
+        </div>
+
+        <!-- Right Panel: Login Form -->
+        <div class="col-md-6 right-panel d-flex flex-column justify-content-center bg-white">
+            <div class="w-100">
+                <h2 class="login-header">Login</h2>
+                
+                <form id="loginForm">
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label for="email">Email</label>
+                        <input type="email" class="form-control" id="email" placeholder="admin@saylani.com" required>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-4">
+                        <label for="password">Password</label>
+                        <input type="password" class="form-control" id="password" placeholder="********" required>
+                    </div>
+
+                    <!-- Toggle -->
+                    <div class="toggle-container">
+                        <button type="button" class="toggle-btn active" id="btn-student">Student</button>
+                        <button type="button" class="toggle-btn" id="btn-admin">Admin</button>
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit" class="btn btn-primary w-100 btn-login mb-4">Log In</button>
+                    
+                    <!-- Google Button -->
+                    <button type="button" class="btn w-100 btn-google d-flex align-items-center justify-content-center">
+                        <img src="image/images (9).jpg" alt="Google" width="20" class="me-2">
+                        <span>Sign in an account</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Dashboard section moved to dash.html -->
+    <!-- Report section moved to report.html -->
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
     <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saylani Campus Portal - Submit Complaint</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .urgency-option {
+            cursor: pointer;
+        }
+        .urgency-input:checked + .urgency-label {
+            border: 2px solid transparent;
+        }
+        
+        /* Custom Table Styles for this page */
+        .status-badge-soft {
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .bg-soft-warning { background-color: #fff8e1; color: #ff8f00; }
+        .bg-soft-success { background-color: #e8f5e9; color: #2e7d32; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <div class="container-fluid p-0">
+        <div class="d-flex">
+            <!-- Sidebar -->
+            <div class="sidebar p-4 d-flex flex-column text-white" style="width: 280px; min-height: 100vh; background-color: var(--primary-green);">
+                <div class="mb-5">
+                    <h3 class="fw-bold">Saylani <span class="fs-6 opacity-75 d-block fw-normal">Welfare</span></h3>
+                </div>
+                
+                <ul class="nav flex-column gap-2">
+                    <li class="nav-item">
+                        <a href="dash.html" class="nav-link d-flex align-items-center text-white opacity-75 rounded p-3">
+                            <i class="fas fa-th-large me-3"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="report.html" class="nav-link d-flex align-items-center text-white opacity-75 rounded p-3">
+                            <i class="fas fa-hand-holding-heart me-3"></i> Lost & Found
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="complaint.html" class="nav-link active-nav-item d-flex align-items-center text-white rounded p-3">
+                            <i class="fas fa-file-alt me-3"></i> Complaints
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="volunteer.html" class="nav-link d-flex align-items-center text-white opacity-75 rounded p-3">
+                            <i class="fas fa-users me-3"></i> Volunteers
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="notification.html" class="nav-link d-flex align-items-center text-white opacity-75 rounded p-3">
+                            <i class="fas fa-bell me-3"></i> Notifications
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="mt-auto">
+                     <a href="dash.html" class="nav-link d-flex align-items-center text-white opacity-75 rounded p-3">
+                        <i class="fas fa-sign-out-alt me-3"></i> Back
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="flex-grow-1 p-5">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-success text-white rounded p-1 me-3 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3 class="fw-bold m-0 text-dark">Submit Complaint</h3>
+                </div>
+
+                <!-- Complaint Form Card -->
+                <div class="bg-white p-5 rounded-4 shadow-sm mb-5">
+                    <form>
+                        <!-- Title -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small text-dark">Complaint Title</label>
+                            <input type="text" class="form-control" placeholder="">
+                        </div>
+
+                        <!-- Category -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small text-dark">Category</label>
+                            <select class="form-select form-control" style="color: #333;">
+                                <option>Packpactis</option>
+                                <option>Facilities</option>
+                                <option>Harassment</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-4">
+                            <textarea class="form-control" rows="1" placeholder="Description"></textarea>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small text-dark">Location</label>
+                            <select class="form-select form-control">
+                                <option selected disabled></option>
+                                <option>Main Hall</option>
+                                <option>Library</option>
+                                <option>Cafeteria</option>
+                            </select>
+                        </div>
+
+                        <!-- Urgency -->
+                        <div class="mb-4">
+                            <div class="d-flex align-items-center gap-4">
+                                <label class="form-label fw-bold text-dark mb-0 me-2"><i class="fas fa-calendar-alt text-success me-2"></i> Urgency</label>
+                                
+                                <div class="btn-group" role="group">
+                                    <input type="radio" class="btn-check" name="urgency" id="low" autocomplete="off" checked>
+                                    <label class="btn btn-outline-success rounded-pill px-3 py-1 me-2 border-0" for="low" style="font-size: 0.9rem;">
+                                        <i class="fas fa-circle text-success me-1 small"></i> Low
+                                    </label>
+
+                                    <input type="radio" class="btn-check" name="urgency" id="medium" autocomplete="off">
+                                    <label class="btn btn-outline-secondary rounded-pill px-3 py-1 me-2 border-0" for="medium" style="font-size: 0.9rem;">
+                                        <i class="fas fa-circle text-light border rounded-circle me-1 small"></i> Medium
+                                    </label>
+
+                                    <input type="radio" class="btn-check" name="urgency" id="high" autocomplete="off">
+                                    <label class="btn btn-outline-danger rounded-pill px-3 py-1 border-0" for="high" style="font-size: 0.9rem;">
+                                        <i class="fas fa-circle text-danger me-1 small"></i> High
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                         <div class="text-center">
+                            <button type="button" class="btn btn-primary px-5 py-2 fw-bold" style="background-color: #3b82f6; border: none; border-radius: 8px;">Submit Complaint</button>
+                         </div>
+                    </form>
+                </div>
+
+                <!-- My Complaints Table -->
+                <h5 class="fw-bold text-dark mb-3">My Complaints <small class="text-muted fw-normal ms-2" style="font-size: 0.85rem;">Status: All | Category: All</small></h5>
+                <div class="bg-light rounded-3 p-0">
+                    <table class="table table-borderless align-middle mb-0" style="background-color: #f8f9fa;">
+                        <thead class="text-muted small border-bottom">
+                            <tr>
+                                <th class="ps-4 py-3">ID</th>
+                                <th class="py-3">Complaints</th>
+                                <th class="py-3">Location</th>
+                                <th class="py-3 text-center">Status</th>
+                                <th class="pe-4 py-3 text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white">
+                            <tr class="border-bottom">
+                                <td class="ps-4 fw-bold">503</td>
+                                <td class="fw-bold text-dark">Wi-Fi Not Working</td>
+                                <td class="text-secondary"><i class="fas fa-map-marker-alt me-2 text-secondary"></i> DAr Neant</td>
+                                <td class="text-center"><span class="status-badge-soft bg-soft-warning">Pendincy</span></td>
+                                <td class="pe-4 text-end text-muted"><i class="fas fa-ellipsis-h"></i></td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4 fw-bold">504</td>
+                                <td class="fw-bold text-dark">Leaky Pipe</td>
+                                <td class="text-secondary"><i class="fas fa-map-marker-alt me-2 text-secondary"></i> Citp Park</td>
+                                <td class="text-center"><span class="status-badge-soft bg-soft-success">Resolved</span></td>
+                                <td class="pe-4 text-end text-muted"><i class="fas fa-ellipsis-h"></i></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>

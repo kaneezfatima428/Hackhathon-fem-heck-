@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saylani Campus Portal - Report Lost Item</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- DASHBOARD SECTION (Visible) -->
+    <div id="dashboard-section" class="container-fluid p-0 min-vh-100 bg-light">
+        <div class="d-flex">
+            <!-- Sidebar -->
+            <div class="sidebar p-4 d-flex flex-column text-white" style="width: 280px; min-height: 100vh; background-color: var(--primary-green);">
+                <div class="mb-5">
+                    <h3 class="fw-bold">Saylani <span class="fs-6 opacity-75 d-block fw-normal">Welfare</span></h3>
+                </div>
+                
+                <ul class="nav flex-column gap-2">
+                    <li class="nav-item">
+                        <a href="dash.html" id="nav-dashboard" class="nav-link d-flex align-items-center text-white opacity-75 rounded p-3">
+                            <i class="fas fa-th-large me-3"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="report.html" class="nav-link active-nav-item d-flex align-items-center text-white rounded p-3">
+                            <i class="fas fa-hand-holding-heart me-3"></i> Lost & Found
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="complaint.html" class="nav-link d-flex align-items-center text-white opacity-75 rounded p-3">
+                            <i class="fas fa-file-alt me-3"></i> Complaints
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="volunteer.html" class="nav-link d-flex align-items-center text-white opacity-75 rounded p-3">
+                            <i class="fas fa-users me-3"></i> Volunteers
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="notification.html" class="nav-link d-flex align-items-center text-white opacity-75 rounded p-3">
+                            <i class="fas fa-bell me-3"></i> Notifications
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="mt-auto">
+                     <a href="dash.html" id="nav-logout" class="nav-link d-flex align-items-center text-white opacity-75 rounded p-3">
+                        <i class="fas fa-sign-out-alt me-3"></i> Back 
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="flex-grow-1 p-5">
+                <h2 class="fw-bold text-dark mb-4">Lost & Found Report</h2>
+
+                <!-- REPORT FORM SECTION (Visible) -->
+                <div id="report-form-section">
+                    <div class="bg-white p-5 rounded-4 shadow-sm" style="max-width: 900px;">
+                        <div class="d-flex align-items-center mb-4">
+                             <a href="dash.html" class="btn btn-light rounded-circle me-3 text-secondary p-2 shadow-sm d-flex justify-content-center align-items-center" style="width: 40px; height: 40px;">
+                                <i class="fas fa-arrow-left"></i>
+                            </a>
+                            <h4 class="fw-bold m-0">Report Lost Item</h4>
+                        </div>
+                        
+                        <form>
+                            <!-- Item Name -->
+                            <div class="mb-3">
+                                <label for="itemName" class="form-label fw-bold text-secondary small">Item Name</label>
+                                <input type="text" class="form-control bg-light border-0 py-3" id="itemName" placeholder="e.g. Black Leather Wallet">
+                            </div>
+
+                            <!-- Category & Sub Category -->
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-secondary small">Category</label>
+                                    <select class="form-select bg-light border-0 py-3 text-secondary">
+                                        <option selected>Meturx</option>
+                                        <option>Electronics</option>
+                                        <option>Documents</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-secondary small">&nbsp;</label> <!-- Spacer -->
+                                    <select class="form-select bg-light border-0 py-3 text-secondary">
+                                        <option selected>Elistworice</option>
+                                        <option>Mobile Phones</option>
+                                        <option>Laptops</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="mb-3">
+                                <input type="text" class="form-control bg-light border-0 py-3" id="description" placeholder="Description">
+                            </div>
+
+                            <!-- Location -->
+                            <div class="mb-4">
+                                <label for="location" class="form-label fw-bold text-secondary small">Location</label>
+                                <select class="form-select bg-light border-0 py-3 text-secondary" id="location">
+                                    <option selected>Select Location</option>
+                                    <option>Main Cafeteria</option>
+                                    <option>Library</option>
+                                    <option>Auditorium</option>
+                                </select>
+                            </div>
+
+                            <!-- Urgency -->
+                            <div class="mb-5">
+                                <label class="form-label fw-bold text-secondary small d-block">Urgency</label>
+                                <div class="d-flex gap-3">
+                                    <div class="urgency-option">
+                                        <input type="radio" name="urgency" id="urgencyLow" class="d-none" checked>
+                                        <label for="urgencyLow" class="btn btn-light border-0 rounded-pill px-4 py-2 d-flex align-items-center gap-2">
+                                            <span class="dot bg-success rounded-circle" style="width: 10px; height: 10px;"></span> Low
+                                        </label>
+                                    </div>
+                                    <div class="urgency-option">
+                                        <input type="radio" name="urgency" id="urgencyMedium" class="d-none">
+                                        <label for="urgencyMedium" class="btn btn-light border-0 rounded-pill px-4 py-2 d-flex align-items-center gap-2">
+                                            <span class="dot bg-warning rounded-circle" style="width: 10px; height: 10px;"></span> Medium
+                                        </label>
+                                    </div>
+                                    <div class="urgency-option">
+                                        <input type="radio" name="urgency" id="urgencyHigh" class="d-none">
+                                        <label for="urgencyHigh" class="btn btn-light border-0 rounded-pill px-4 py-2 d-flex align-items-center gap-2">
+                                            <span class="dot bg-danger rounded-circle" style="width: 10px; height: 10px;"></span> High
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="text-center">
+                                <button type="button" class="btn btn-primary btn-lg px-5 py-3 fw-bold shadow-sm" style="background-color: var(--bs-primary); border: none;">Submit Complaint</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- No app.js needed for interactions unless we validate the form -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <!-- We can link style.css for the urgency toggle which was CSS based anyway? No, urgency toggle was radio+label so pure CSS works for the style, but selection logic might need simple JS? 
+    Actually in the style.css we had .urgency-option input:checked + label 
+    so it IS pure CSS! Great. -->
+</body>
+</html>
